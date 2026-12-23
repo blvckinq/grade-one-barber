@@ -167,6 +167,7 @@ main { padding: 0 var(--edge); }
 .note { margin-top: 1rem; max-width: 26rem; color: var(--muted); text-wrap: pretty; }
 .actions { display: grid; gap: 0.6rem; margin-top: auto; padding-top: 2rem; }
 .actions p { color: var(--muted); font-size: 0.875rem; text-align: center; }
+.actions .prompt { color: var(--text); font-size: 1rem; }
 .actions .pill { min-height: 3.5rem; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -198,4 +199,11 @@ main { padding: 0 var(--edge); }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::backdrop { transition: none !important; }
+}
+
+/* Short phones: both answers stay in view */
+@media (max-width: 48rem) and (max-height: 44rem) {
+  .slip[open] { grid-template-rows: 5rem auto; }
+  .slip dl { margin-top: 1rem; }
+  .actions { padding-top: 1rem; }
 }

@@ -17,12 +17,14 @@ interface SlipProps {
   decide?: (answer: ApprovalAnswer) => void;
   // How long a proposal waits for the visitor. A time they tapped has no limit.
   holdMs?: number;
+  // Tells the visitor the demo waits for them.
+  prompt?: string;
   onAnother: () => void;
   onCancel: () => void;
   onClose: () => void;
 }
 
-export function Slip({ t, day, slot, state, decide, holdMs, onAnother, onCancel, onClose }: SlipProps) {
+export function Slip({ t, day, slot, state, decide, holdMs, prompt, onAnother, onCancel, onClose }: SlipProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [until] = useState(() => new Date(Date.now() + (holdMs ?? 0)).toTimeString().slice(0, 5));
@@ -67,6 +69,7 @@ export function Slip({ t, day, slot, state, decide, holdMs, onAnother, onCancel,
         {note && <p className="note">{note}</p>}
         {state === 'pending' && (
           <div className="actions">
+            {prompt && <p className="prompt">{prompt}</p>}
             <button type="button" className="pill solid" onClick={() => decide?.('approve')}>{t.confirm}</button>
             <button type="button" className="pill" onClick={() => decide?.('decline')}>{t.decline}</button>
             {holdMs && <p>{t.heldUntil(until)}</p>}

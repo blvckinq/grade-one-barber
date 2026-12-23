@@ -299,6 +299,7 @@ export function App({ lang, demo }: { lang: Lang; demo: Demo | null }) {
           state={slip.state}
           decide={slip.decide}
           holdMs={holdMs}
+          prompt={demo ? t.yourTurn : undefined}
           onAnother={() => {
             setOpenId(null);
             ask(t.anotherAsk(t.services[slip.slot.service], t.barbers[slip.slot.barber]));

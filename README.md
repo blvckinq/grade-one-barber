@@ -2,7 +2,7 @@
 
 A concept barbershop where your own AI finds the slot, and nothing is booked until you confirm it. Built with [TensorPass AI Connect](https://github.com/tensorpass/aiconnect).
 
-- [Watch the demo](https://grade-one-barber.vercel.app/?demo=ok): plays by itself, with scripted answers
+- [Watch the demo](https://grade-one-barber.vercel.app/?demo=ok): asks the question for you, then leaves the decision to you. Its answers are scripted
 - [Open the live page](https://grade-one-barber.vercel.app): works with a real AI
 - [Arabic version](https://grade-one-barber.vercel.app/?lang=ar)
 
